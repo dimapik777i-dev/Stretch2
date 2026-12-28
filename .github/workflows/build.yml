@@ -6,14 +6,34 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Move files into correct folders
+        run: |
+          mkdir -p app/src/main/java/com/example/stretchglass
+          mkdir -p app/src/main/res/values
+          mkdir -p app/src/main/res/drawable
+          mkdir -p app/src/main/res/mipmap-anydpi-v26
+          mkdir -p app/src/main/aidl/com/example/stretchglass
+          mv AndroidManifest.xml app/src/main/
+          mv MainActivity.kt app/src/main/java/com/example/stretchglass/
+          mv Controller.kt app/src/main/java/com/example/stretchglass/
+          mv ShellService.kt app/src/main/java/com/example/stretchglass/
+          mv Ui.kt app/src/main/java/com/example/stretchglass/
+          mv IShizukuService.aidl app/src/main/aidl/com/example/stretchglass/ 2>/dev/null || true
+          mv colors.xml app/src/main/res/values/
+          mv strings.xml app/src/main/res/values/
+          mv themes.xml app/src/main/res/values/
+          mv ic_fg.xml app/src/main/res/drawable/
+          mv ic_launcher.xml app/src/main/res/mipmap-anydpi-v26/ 2>/dev/null || true
+          mv build.gradle.kts app/
+          mv project.zip . 2>/dev/null || true
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
-      - name: Grant execute permission for gradlew
-        run: chmod +x gradlew
-      - name: Build with Gradle
-        run: ./gradlew assembleDebug
+      - name: Build
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: StretchGlass-debug-apk

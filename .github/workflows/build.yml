@@ -9,7 +9,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v3
       - name: Move files into correct folders
         run: |
-          mkdir -p app/src/main/java/com/example/stretchglass
+          mkdir -p app/src/main/aidl/com/example/stretchglass
+          mkdir -p app/src/main/aidl/app/stretchglass
           mkdir -p app/src/main/res/values
           mkdir -p app/src/main/res/drawable
           mkdir -p app/src/main/res/mipmap-anydpi-v26

@@ -19,7 +19,7 @@ jobs:
           [ -f Controller.kt ] && mv Controller.kt app/src/main/java/com/example/stretchglass/
           [ -f ShellService.kt ] && mv ShellService.kt app/src/main/java/com/example/stretchglass/
           [ -f Ui.kt ] && mv Ui.kt app/src/main/java/com/example/stretchglass/
-          [ -f IShizukuService.aidl ] && mv IShizukuService.aidl app/src/main/aidl/com/example/stretchglass/
+          [ -f IShellService.aidl ] && mv IShellService.aidl app/src/main/aidl/com/example/stretchglass/
           [ -f colors.xml ] && mv colors.xml app/src/main/res/values/
           [ -f strings.xml ] && mv strings.xml app/src/main/res/values/
           [ -f themes.xml ] && mv themes.xml app/src/main/res/values/

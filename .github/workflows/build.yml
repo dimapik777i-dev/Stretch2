@@ -6,6 +6,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: gradle/actions/setup-gradle@v3
       - name: Move files into correct folders
         run: |
           mkdir -p app/src/main/java/com/example/stretchglass
@@ -25,15 +26,13 @@ jobs:
           mv ic_fg.xml app/src/main/res/drawable/
           mv ic_launcher.xml app/src/main/res/mipmap-anydpi-v26/ 2>/dev/null || true
           mv build.gradle.kts app/
-          mv project.zip . 2>/dev/null || true
+          mv build.yml . 2>/dev/null || true
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
       - name: Build
-        run: |
-          chmod +x gradlew
-          ./gradlew assembleDebug
+        run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: StretchGlass-debug-apk

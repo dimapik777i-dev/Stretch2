@@ -14,18 +14,18 @@ jobs:
           mkdir -p app/src/main/res/drawable
           mkdir -p app/src/main/res/mipmap-anydpi-v26
           mkdir -p app/src/main/aidl/com/example/stretchglass
-          mv AndroidManifest.xml app/src/main/
-          mv MainActivity.kt app/src/main/java/com/example/stretchglass/
-          mv Controller.kt app/src/main/java/com/example/stretchglass/
-          mv ShellService.kt app/src/main/java/com/example/stretchglass/
-          mv Ui.kt app/src/main/java/com/example/stretchglass/
-          mv IShizukuService.aidl app/src/main/aidl/com/example/stretchglass/
-          mv colors.xml app/src/main/res/values/
-          mv strings.xml app/src/main/res/values/
-          mv themes.xml app/src/main/res/values/
-          mv ic_fg.xml app/src/main/res/drawable/
-          mv ic_launcher.xml app/src/main/res/mipmap-anydpi-v26/ 2>/dev/null || true
-          mv build.gradle.kts app/
+          [ -f AndroidManifest.xml ] && mv AndroidManifest.xml app/src/main/
+          [ -f MainActivity.kt ] && mv MainActivity.kt app/src/main/java/com/example/stretchglass/
+          [ -f Controller.kt ] && mv Controller.kt app/src/main/java/com/example/stretchglass/
+          [ -f ShellService.kt ] && mv ShellService.kt app/src/main/java/com/example/stretchglass/
+          [ -f Ui.kt ] && mv Ui.kt app/src/main/java/com/example/stretchglass/
+          [ -f IShizukuService.aidl ] && mv IShizukuService.aidl app/src/main/aidl/com/example/stretchglass/
+          [ -f colors.xml ] && mv colors.xml app/src/main/res/values/
+          [ -f strings.xml ] && mv strings.xml app/src/main/res/values/
+          [ -f themes.xml ] && mv themes.xml app/src/main/res/values/
+          [ -f ic_fg.xml ] && mv ic_fg.xml app/src/main/res/drawable/
+          [ -f ic_launcher.xml ] && mv ic_launcher.xml app/src/main/res/mipmap-anydpi-v26/
+          [ -f build.gradle.kts ] && mv build.gradle.kts app/
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
